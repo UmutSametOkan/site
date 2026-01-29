@@ -3,8 +3,10 @@
     --card-bg: rgba(255, 255, 255, 0.03);
     --text-primary: #ffffff;
     --text-secondary: #a0a0a0;
-    --accent-color: #6d28d9; /* Deep purple */
-    --accent-glow: #8b5cf6; /* Lighter purple */
+    --accent-color: #6d28d9;
+    /* Deep purple */
+    --accent-glow: #8b5cf6;
+    /* Lighter purple */
     --gradient-1: #7c3aed;
     --gradient-2: #2563eb;
     --font-main: 'Outfit', sans-serif;
@@ -36,7 +38,8 @@ body {
     pointer-events: none;
     transform: translate(-50%, -50%);
     z-index: -1;
-    transition: transform 0.1s ease; /* Lag for smooth follow */
+    transition: transform 0.1s ease;
+    /* Lag for smooth follow */
     left: 50%;
     top: 50%;
 }
@@ -179,9 +182,17 @@ h1 {
 }
 
 @keyframes float {
-    0% { transform: translateY(-50%) scale(1); }
-    50% { transform: translateY(-55%) scale(1.1); }
-    100% { transform: translateY(-50%) scale(1); }
+    0% {
+        transform: translateY(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateY(-55%) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(-50%) scale(1);
+    }
 }
 
 /* Sections */
@@ -245,8 +256,8 @@ h2::after {
 
 .project-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    border-color: rgba(255,255,255,0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 .card-image {
@@ -300,9 +311,10 @@ footer {
     header {
         padding: 20px;
     }
-    
+
     .nav-links {
-        display: none; /* Mobile menu implementation needed if complex, simplified for now */
+        display: none;
+        /* Mobile menu implementation needed if complex, simplified for now */
     }
 
     .hero-section {
@@ -340,4 +352,52 @@ footer {
 .show {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal-up {
+    transform: translateY(50px);
+}
+
+.reveal-down {
+    transform: translateY(-50px);
+}
+
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+.reveal-right {
+    transform: translateX(50px);
+}
+
+.reveal-zoom {
+    transform: scale(0.8);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Stagger Delays */
+.delay-100 {
+    transition-delay: 0.1s;
+}
+
+.delay-200 {
+    transition-delay: 0.2s;
+}
+
+.delay-300 {
+    transition-delay: 0.3s;
+}
+
+.delay-400 {
+    transition-delay: 0.4s;
 }

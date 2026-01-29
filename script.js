@@ -8,25 +8,23 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // Scroll Reveal Animation
-const observeElements = document.querySelectorAll('.slide-up, .fade-in, h2, .skill-card, .project-card');
+const observeElements = document.querySelectorAll('.reveal');
 
 const observerOptions = {
-    threshold: 0.1,
+    threshold: 0.15,
     rootMargin: "0px 0px -50px 0px"
 };
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-            entry.target.classList.remove('hidden'); // Ensure it stays waiting if we use 'hidden' class initially
+            entry.target.classList.add('active');
             observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
 
 observeElements.forEach(el => {
-    el.classList.add('hidden'); // Add hidden class initially via JS to ensure graceful degradation
     observer.observe(el);
 });
 
